@@ -7,3 +7,4 @@ psycopg[binary,pool]>=3.2,<4
 fastapi==0.168.4
 uvicorn[standard]==0.40.0
 cachetools>=6.0,<7.0
+slowapi==0.1.9

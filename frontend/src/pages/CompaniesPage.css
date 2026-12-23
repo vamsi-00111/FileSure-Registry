@@ -1,0 +1,179 @@
+
+.companies-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.companies-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.companies-toolbar h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--text-primary, #172033);
+}
+
+.companies-toolbar p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary, #64748b);
+}
+
+.directory-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.directory-filters select {
+  min-width: 155px;
+  padding: 10px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+}
+
+.directory-filters select:focus {
+  border-color: #64748b;
+}
+
+.directory-summary {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.directory-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.directory-table th {
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.directory-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+}
+
+.directory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.directory-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.directory-company-name {
+  color: #172033;
+  font-weight: 600;
+}
+
+.directory-old-name {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.directory-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+}
+
+.directory-message,
+.directory-error {
+  padding: 40px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.directory-error {
+  color: #b91c1c;
+}
+
+.directory-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.directory-pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.directory-pagination button {
+  padding: 8px 14px;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.directory-pagination button:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.directory-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .companies-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .directory-filters {
+    width: 100%;
+  }
+
+  .directory-filters select {
+    flex: 1;
+    min-width: 0;
+  }
+}

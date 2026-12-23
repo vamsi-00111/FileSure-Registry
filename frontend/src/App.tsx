@@ -15,6 +15,9 @@ import {
 
 import type { SearchHistoryItem } from "./types/searchHistory";
 
+import CompaniesPage from "./pages/CompaniesPage";
+
+
 import "./App.css";
 
 
@@ -79,26 +82,28 @@ function handleClearHistory() {
           </div>
 
           {activePage === "search" ? (
-              <SearchPage
-                initialSearch={historySelection}
-                onSearchCompleted={setHistory}
-              />
-            ) : activePage === "history" ? (
-              <SearchHistory
-                history={history}
-                onSearchAgain={handleSearchAgain}
-                onDelete={handleDeleteHistory}
-                onClear={handleClearHistory}
-              />
-            ) : (
-              <section className="dashboard-placeholder">
-                <div className="placeholder-icon">
-                  <span>▦</span>
-                </div>
-                <h2>{pageTitles[activePage]} coming soon</h2>
-                <p>This workspace section is under development.</p>
-              </section>
-            )}
+  <SearchPage
+    initialSearch={historySelection}
+    onSearchCompleted={setHistory}
+  />
+    ) : activePage === "history" ? (
+          <SearchHistory
+            history={history}
+            onSearchAgain={handleSearchAgain}
+            onDelete={handleDeleteHistory}
+            onClear={handleClearHistory}
+          />
+        ) : activePage === "companies" ? (
+          <CompaniesPage />
+        ) : (
+          <section className="dashboard-placeholder">
+            <div className="placeholder-icon">
+              <span>▦</span>
+            </div>
+            <h2>{pageTitles[activePage]} coming soon</h2>
+            <p>This workspace section is under development.</p>
+          </section>
+      )}
         </div>
       </main>
     </div>

@@ -12,6 +12,8 @@ from app.services.search_cache import (
     set_cached_search,
 )
 
+from app.services.company_directory import get_company_directory
+
 router = APIRouter(
     prefix="/api/companies",
     tags=["Companies"],
@@ -74,4 +76,31 @@ def get_company_filter_options():
         raise HTTPException(
             status_code=500,
             detail="Failed to retrieve company filters.",
+        ) from exc
+
+@router.get("/directory")
+def company_directory(
+    state: str | None = Query(default=None, max_length=100),
+    status: str | None = Query(default=None, max_length=50),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=20, ge=1, le=50),
+):
+    try:
+        return get_company_directory(
+            state=state,
+            status=status,
+            page=page,
+            limit=limit,
+        )
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to retrieve company directory.",
         ) from exc
