@@ -269,7 +269,7 @@ function SearchPage({
 
         <div className="search-helper">
           <span>Examples:</span>
-          <button onClick={() => setQuery("Infosys")}>Infosys</button>
+          <button onClick={() => setQuery("Udayan Infra Limited")}>Udayan Infra Limited</button>
           <button onClick={() => setQuery("TCS")}>TCS</button>
           <button onClick={() => setQuery("Reliance")}>Reliance</button>
         </div>
