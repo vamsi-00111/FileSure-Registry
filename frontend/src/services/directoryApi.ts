@@ -30,13 +30,19 @@ export async function getCompanyDirectory(
     { signal },
   );
 
-  if (!response.ok) {
+    if (response.status === 429) {
+    throw new Error(
+        "Too many requests. Please try again after 1 minute.",
+    );
+    }
+
+    if (!response.ok) {
     const errorData = await response.json().catch(() => null);
 
     throw new Error(
-      errorData?.detail || "Failed to load company directory.",
+        errorData?.detail || "Failed to load company directory.",
     );
-  }
+    }
 
-  return response.json();
-}
+    return response.json();
+    }

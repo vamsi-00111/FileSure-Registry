@@ -365,32 +365,53 @@ function SearchPage({
           </div>
         )}
 
-        {!loading && !error && debouncedQuery.length < 2 && (
-          <div className="search-message empty-message">
-            <div className="empty-icon">
-              <Search size={26} />
-            </div>
-            <h3>Start your company search</h3>
-            <p>
-              Enter at least two characters to find registered companies.
-            </p>
-          </div>
-        )}
-
         {!loading &&
-          !error &&
-          debouncedQuery.length >= 2 &&
-          results &&
-          results.items.length === 0 && (
-            <div className="search-message empty-message">
-              <div className="empty-icon">
-                <Building2 size={26} />
-              </div>
-              <h3>No companies found</h3>
-              <p>Try another company name or adjust your filters.</p>
-            </div>
-          )}
+  !error &&
+  debouncedQuery.length >= 2 &&
+  results &&
+  results.items.length === 0 && (
+    <div className="search-message empty-message">
+      <div className="empty-icon">
+        <Building2 size={26} />
+      </div>
 
+      <h3>
+        {hasActiveFilters
+          ? "No companies match your filters"
+          : "No matching companies found"}
+      </h3>
+
+      <p>
+        {hasActiveFilters
+          ? `We couldn't find companies matching "${debouncedQuery}" with the selected filters.`
+          : `We couldn't find a company matching "${debouncedQuery}".`}
+      </p>
+
+      <div className="empty-suggestions">
+        <strong>What you can try:</strong>
+
+        <ul>
+          <li>Try another company name or adjust your filters.</li>
+          <li>Check the spelling of the company name.</li>
+          <li>Try a shorter or more general company name.</li>
+          <li>Search using the company's CIN.</li>
+          {hasActiveFilters && (
+            <li>Remove the selected state or status filters.</li>
+          )}
+        </ul>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="clear-filters"
+            onClick={clearFilters}
+          >
+            Clear filters and search again
+          </button>
+        )}
+      </div>
+    </div>
+  )}
         {!loading &&
           results &&
           results.items.length > 0 && (

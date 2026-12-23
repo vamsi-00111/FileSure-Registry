@@ -12,6 +12,10 @@ from app.services.search_cache import (
     set_cached_search,
 )
 
+from app.core.rate_limiter import limiter
+
+from fastapi import APIRouter, HTTPException, Query, Request
+
 from app.services.company_directory import get_company_directory
 
 router = APIRouter(
@@ -24,7 +28,9 @@ router = APIRouter(
     "/search",
     response_model=CompanySearchResponse,
 )
+@limiter.limit("30/minute")
 def search_company_records(
+    request: Request,
     q: str = Query(
         min_length=2,
         max_length=100,
@@ -68,7 +74,10 @@ def search_company_records(
         ) from exc
 
 @router.get("/filters")
-def get_company_filter_options():
+@limiter.limit("30/minute")
+def get_company_filter_options(
+    request: Request,
+):
     try:
         return get_company_filters()
 
@@ -79,7 +88,9 @@ def get_company_filter_options():
         ) from exc
 
 @router.get("/directory")
+@limiter.limit("60/minute")
 def company_directory(
+    request: Request,
     state: str | None = Query(default=None, max_length=100),
     status: str | None = Query(default=None, max_length=50),
     page: int = Query(default=1, ge=1),
