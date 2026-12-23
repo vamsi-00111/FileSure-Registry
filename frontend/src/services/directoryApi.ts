@@ -26,7 +26,7 @@ export async function getCompanyDirectory(
   searchParams.set("limit", String(params.limit ?? 20));
 
   const response = await fetch(
-    `http://127.0.0.1:8000/api/companies/directory?${searchParams.toString()}`,
+    `${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/companies/directory?${searchParams.toString()}`,
     { signal },
   );
 
